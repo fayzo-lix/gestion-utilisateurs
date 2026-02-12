@@ -1,0 +1,33 @@
+<h1>Liste des utilisateurs</h1>
+
+<button (click)="toggleForm()">{{ showForm ? 'Annuler' : 'Ajouter un utilisateur' }}</button>
+
+<app-user-form
+  *ngIf="showForm"
+  [userToEdit]="userToEdit"
+  (formSubmitted)="onFormSubmitted()">
+</app-user-form>
+
+<hr>
+
+<table *ngIf="users.length > 0" border="1" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Email</th>
+    <th>Âge</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let user of users">
+    <td>{{ user.id }}</td>
+    <td>{{ user.nom }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.age }}</td>
+    <td>
+      <button (click)="editUser(user)">Modifier</button>
+      <button (click)="deleteUser(user.id)">Supprimer</button>
+    </td>
+  </tr>
+</table>
+
+<p *ngIf="users.length === 0">Aucun utilisateur</p>
